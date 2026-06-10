@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Textile AI | Analyzer</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <!-- Creative Navigation Bar -->
+    <nav class="glass-nav">
+        <div class="logo">
+            <span class="gradient-text">TEXTILE</span> AI
+        </div>
+        <ul class="nav-links">
+            <li class="active" data-target="0">Overview</li>
+            <li data-target="1">Analyze Textile</li>
+            <li data-target="2">Results</li>
+        </ul>
+        <div class="nav-profile">
+            <div class="avatar"></div>
+        </div>
+    </nav>
+
+    <!-- Main Slidable Container Wrapper -->
+    <div class="slider-wrapper">
+        <div class="slider-container" id="slider">
+
+            <!-- Page 1: Dashboard -->
+            <section class="slide-page" id="page-dashboard">
+                <div class="page-content scrollable">
+                    <header class="page-header">
+                        <h1 class="bounce-in">Welcome to <span class="gradient-text">Textile AI</span></h1>
+                        <p>Analyze and discover traditional Indian textiles utilizing advanced ML and RAG.</p>
+                    </header>
+                    
+                    <div class="bento-grid">
+                        <div class="bento-card glass-panel stat-card">
+                            <h3>Supported Textiles</h3>
+                            <div class="stat-value" style="font-size: 2rem;">Bandhani, Ikat...</div>
+                            <div class="stat-trend positive">7 classes loaded</div>
+                        </div>
+                        <div class="bento-card glass-panel stat-card">
+                            <h3>Knowledge Base</h3>
+                            <div class="stat-value">Active</div>
+                            <div class="stat-trend stable">ChromaDB RAG Online</div>
+                        </div>
+                        <div class="bento-card glass-panel feature-card wide">
+                            <h3>System Health</h3>
+                            <div class="pulse-container">
+                                <div class="pulse-dot"></div>
+                                <span>Tensorflow EfficientNet and Groq LLM are fully operational.</span>
+                            </div>
+                            <!-- Image placeholder showcase -->
+                            <div class="image-showcase">
+                              <!-- traditional textile image -->
+                              <img src="https://images.unsplash.com/photo-1596464518157-8ba7eb57ea68?auto=format&fit=crop&w=800&q=80" alt="Textile display" class="rounded-image"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Page 2: Upload Image -->
+            <section class="slide-page" id="page-upload">
+                <div class="page-content scrollable">
+                   <header class="page-header">
+                        <h1>Analyze an <span class="gradient-text">Image</span></h1>
+                        <p>Upload a textile image (e.g. Kalamkari, Patola) for pattern extraction and history.</p>
+                    </header>
+
+                    <div class="upload-container glass-panel">
+                        <div class="drop-zone" id="drop-zone">
+                            <div class="drop-icon" id="preview-container">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                            </div>
+                            <h3 id="upload-title">Drag & Drop Image</h3>
+                            <p id="upload-desc">or click to browse from your computer (JPG/PNG)</p>
+                            <input type="file" id="file-upload" accept="image/*" hidden />
+                            <button class="btn-primary" onclick="document.getElementById('file-upload').click()">Browse Images</button>
+                        </div>
+                        
+                        <div class="action-bar mt-4">
+                             <button class="btn-glow" id="analyze-btn">Analyze Textile</button>
+                             <div id="loading-spinner" style="display:none; text-align: center; margin-top: 15px;">
+                                 <svg class="spinner" viewBox="0 0 50 50" style="width: 40px; height: 40px; animation: rotate 2s linear infinite;"><circle cx="25" cy="25" r="20" fill="none" stroke="var(--accent-2)" stroke-width="5" stroke-linecap="round" style="animation: dash 1.5s ease-in-out infinite;"></circle></svg>
+                                 <p style="margin-top: 10px; color: var(--accent-3);">Processing image & querying DB...</p>
+                             </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Page 3: Results -->
+            <section class="slide-page" id="page-results">
+                <div class="page-content scrollable" id="results-content">
+                     <header class="page-header">
+                        <h1>Analysis <span class="gradient-text">Result</span></h1>
+                        <p>Detailed breakdown generated by our Vision Model and RAG.</p>
+                    </header>
+                    
+                    <div id="empty-state" style="text-align: center; padding: 4rem; opacity: 0.6;">
+                        <h3>No analysis done yet</h3>
+                        <p>Head to the Analyze tab to upload an image first.</p>
+                    </div>
+
+                    <div id="result-state" style="display: none;">
+                        <div class="bento-grid">
+                            <!-- Classification Result -->
+                            <div class="bento-card glass-panel" style="grid-column: 1 / -1; display: flex; align-items:center; gap: 2rem;">
+                                <img id="res-image" src="" style="width: 200px; height: 200px; object-fit: cover; border-radius: 12px;" />
+                                <div>
+                                    <h2 id="res-class" style="font-size: 2.5rem; margin-bottom: 0.5rem; font-family: 'Outfit';"></h2>
+                                    <div class="badge success" id="res-conf" style="position: static; display: inline-block;"></div>
+                                </div>
+                            </div>
+                            
+                            <!-- Motifs -->
+                            <div class="bento-card glass-panel">
+                                <h3>🎨 Motifs</h3>
+                                <ul id="res-motif" style="margin-left: 1.5rem; line-height: 1.6; color: var(--text-main);"></ul>
+                            </div>
+
+                            <!-- Region -->
+                            <div class="bento-card glass-panel">
+                                <h3>📍 Region</h3>
+                                <p id="res-region" style="line-height: 1.6;"></p>
+                            </div>
+
+                            <!-- History -->
+                            <div class="bento-card glass-panel wide" style="grid-column: 1 / -1;">
+                                <h3>📜 History</h3>
+                                <p id="res-history" style="line-height: 1.8; white-space: pre-wrap; color: var(--text-main); font-size: 1.05rem;"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- Background decorative elements -->
+    <div class="bg-shape circle-1"></div>
+    <div class="bg-shape circle-2"></div>
+    <div class="bg-shape circle-3"></div>
+
+    <script src="/script.js"></script>
+    <style>
+        @keyframes rotate { 100% { transform: rotate(360deg); } }
+        @keyframes dash { 
+            0% { stroke-dasharray: 1, 150; stroke-dashoffset: 0; }
+            50% { stroke-dasharray: 90, 150; stroke-dashoffset: -35; }
+            100% { stroke-dasharray: 90, 150; stroke-dashoffset: -124; }
+        }
+    </style>
+</body>
+</html>
